@@ -1,0 +1,117 @@
+<style>
+  /* Navbar Custom */
+  .navbar-custom {
+    background-color: #ffffff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+
+  .navbar-brand {
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: #0072ff !important;
+    letter-spacing: 1px;
+  }
+
+  .nav-link {
+    font-weight: 500;
+    color: #333 !important;
+    margin: 0 8px;
+    position: relative;
+    transition: color 0.3s;
+  }
+
+  .nav-link:hover {
+    color: #0072ff !important;
+  }
+
+  .nav-link.active {
+    color: #0072ff !important;
+    font-weight: 600;
+  }
+
+  .nav-link.active::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background: #0072ff;
+    bottom: -5px;
+    left: 0;
+  }
+
+  /* Search Box */
+  .search-input {
+    border-radius: 30px;
+    padding-left: 15px;
+  }
+
+  .btn-search {
+    border-radius: 30px;
+    border: 1px solid #0072ff;
+    color: #0072ff;
+    transition: 0.3s;
+  }
+
+  .btn-search:hover {
+    background: #0072ff;
+    color: white;
+  }
+</style>
+
+<nav class="navbar navbar-expand-lg navbar-custom">
+  <div class="container-fluid">
+    <!-- Brand -->
+    <a class="navbar-brand" href="{% url 'blog' %}">BLOG</a>
+
+
+    <!-- Toggler -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+      data-bs-target="#navbarNav" aria-controls="navbarNav"
+      aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Links -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+
+        <li class="nav-item">
+          <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}" href="{% url 'home' %}">Home</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}" href="{% url 'about' %}">About</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}" href="{% url 'contact' %}">Contact</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'admin:index' %}">Admin</a>
+        </li>
+
+        {% if user.is_authenticated %}
+        <li class="nav-item">
+          <a class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}" href="{% url 'dashboard' %}">Dashboard</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-danger fw-semibold" href="{% url 'logoutpage' %}">
+            Welcome {{ request.user }} | Logout
+          </a>
+        </li>
+        {% else %}
+        <li class="nav-item"><a class="nav-link" href="{% url 'signuppage' %}">Signup</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'loginpage' %}">Login</a></li>
+        {% endif %}
+      </ul>
+
+      <!-- Search -->
+      <form class="d-flex ms-lg-3 mt-2 mt-lg-0" role="search" method="get" action="{% url 'home' %}">
+        <input class="form-control me-2 search-input" type="search" name="q" value="{{ request.GET.q }}"
+          placeholder="Search..." aria-label="Search">
+        <button class="btn btn-search px-3" type="submit">Search</button>
+      </form>
+    </div>
+  </div>
+</nav>

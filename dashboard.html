@@ -1,0 +1,38 @@
+{% extends 'myapp/base.html' %}
+{% block content %}
+
+<div class="container mt-4">
+    <!-- Add Blog Button -->
+    <a href="{% url 'add_blog' %}" class="btn btn-info text-dark mb-4 px-4 py-2 fw-bold">
+        ADD POST
+    </a>
+
+    <!-- Blog Cards -->
+    <div class="row g-4">
+        {% for n in user_blogs %}
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                {% if n.image %}
+                <img src="{{ n.image.url }}" class="card-img-top" alt="Blog Image">
+                {% endif %}
+                
+                <div class="card-body bg-light border rounded">
+                    <h5 class="card-title">{{ n.title }}</h5>
+                    <p class="card-text">
+                        {{ n.content|truncatechars:100 }}
+                    </p>
+                    <p class="text-muted mb-1"><small>Created: {{ n.created_at }}</small></p>
+                    <p class="text-muted"><small>Updated: {{ n.updated_at }}</small></p>
+                    
+                    <div class="d-flex justify-content-between">
+                        <a href="{% url 'edit_blog' n.id %}" class="btn btn-success btn-sm px-3">Edit</a>
+                        <a href="{% url 'delete_blog' n.id %}" class="btn btn-danger btn-sm px-3">Delete</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}

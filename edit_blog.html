@@ -1,0 +1,20 @@
+{% extends 'myapp/base.html' %}
+{% block content %}
+
+<div class="container my-4">
+    <form method="post" enctype="multipart/form-data" 
+          class="bg-light p-4 rounded shadow">
+        {% csrf_token %}
+        
+        {% for field in form %}
+            <div class="mb-3">
+                <label class="form-label fw-semibold">{{ field.label }}</label>
+                {{ field }}
+            </div>
+        {% endfor %}
+
+        <button type="submit" class="btn btn-success px-4">Update Blog</button>
+    </form>
+</div>
+
+{% endblock %}

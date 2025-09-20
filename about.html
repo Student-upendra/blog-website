@@ -1,0 +1,176 @@
+{% extends 'myapp/base.html' %}
+{% block content %}
+
+<!-- Hero Section -->
+<section class="text-white text-center d-flex align-items-center justify-content-center"
+         style="background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1503264116251-35a269479413?w=1200') center/cover no-repeat; height: 70vh;">
+  <div class="p-4 rounded">
+    <h1 class="display-4 fw-bold animate__animated animate__fadeInDown">About Us</h1>
+    <p class="lead animate__animated animate__fadeInUp">Building Innovative Solutions for a Better Future</p>
+  </div>
+</section>
+
+<div class="container my-5">
+
+  <!-- About Section -->
+  <div class="row align-items-center g-5 mb-5">
+    <div class="col-md-6">
+      <h2 class="fw-bold mb-3" style="color:#2c3e50;">Who We Are</h2>
+      <p class="lead text-muted">
+        Welcome to our website! We are a passionate team dedicated to providing high-quality
+        products and services that empower individuals and businesses to succeed.
+      </p>
+      <p>
+        Our focus is on <b>innovation, integrity, and impact</b>. We combine creativity and
+        technology to bring ideas to life and make a difference in people’s lives.
+      </p>
+      <a href="#" class="btn btn-outline-primary mt-2">Learn More</a>
+    </div>
+    <div class="col-md-6">
+      <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800"
+           class="img-fluid rounded shadow" alt="About">
+    </div>
+  </div>
+
+  <!-- Mission Section -->
+  <div class="p-5 text-center rounded shadow mb-5"
+       style="background: linear-gradient(135deg, #3498db, #2ecc71); color: white;">
+    <h3 class="fw-bold">Our Mission</h3>
+    <p class="w-75 mx-auto">
+      To empower individuals and businesses with cutting-edge solutions, innovative ideas, 
+      and reliable services that make a lasting positive impact on society.
+    </p>
+  </div>
+
+  <!-- Services Section -->
+  <div class="text-center mb-5">
+    <h3 class="fw-bold mb-4" style="color:#2980b9;">What We Do</h3>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card border-0 shadow h-100 service-card">
+          <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=500" class="card-img-top" alt="Service 1">
+          <div class="card-body">
+            <h5 class="fw-bold">Web Development</h5>
+            <p class="text-muted">Modern and scalable web solutions for businesses of all sizes.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card border-0 shadow h-100 service-card">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=500" class="card-img-top" alt="Service 2">
+          <div class="card-body">
+            <h5 class="fw-bold">Mobile Apps</h5>
+            <p class="text-muted">User-friendly mobile applications for Android and iOS platforms.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card border-0 shadow h-100 service-card">
+          <img src="https://images.unsplash.com/photo-1556742400-b5b7c5121f8b?w=500" class="card-img-top" alt="Service 3">
+          <div class="card-body">
+            <h5 class="fw-bold">Digital Marketing</h5>
+            <p class="text-muted">Helping brands grow with smart and data-driven marketing strategies.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Team Section -->
+  <div class="text-center mb-5">
+    <h3 class="fw-bold mb-4" style="color:#2980b9;">Meet Our Team</h3>
+    <div class="row g-4 justify-content-center">
+      <div class="col-sm-6 col-md-3">
+        <div class="card border-0 shadow h-100 text-center team-card">
+          <img src="https://randomuser.me/api/portraits/men/32.jpg" class="card-img-top rounded-circle p-3" alt="John">
+          <div class="card-body">
+            <h5 class="fw-bold">John Doe</h5>
+            <p class="text-muted">Founder & CEO</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-md-3">
+        <div class="card border-0 shadow h-100 text-center team-card">
+          <img src="https://randomuser.me/api/portraits/women/44.jpg" class="card-img-top rounded-circle p-3" alt="Jane">
+          <div class="card-body">
+            <h5 class="fw-bold">Jane Smith</h5>
+            <p class="text-muted">CTO</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-md-3">
+        <div class="card border-0 shadow h-100 text-center team-card">
+          <img src="https://randomuser.me/api/portraits/men/76.jpg" class="card-img-top rounded-circle p-3" alt="Mike">
+          <div class="card-body">
+            <h5 class="fw-bold">Mike Johnson</h5>
+            <p class="text-muted">Lead Designer</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Core Values Section -->
+  <div class="text-center mb-5">
+    <h3 class="fw-bold mb-4" style="color:#2980b9;">Our Core Values</h3>
+    <div class="row g-4 justify-content-center">
+      <div class="col-md-4">
+        <div class="card shadow h-100 border-0">
+          <img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=500" class="card-img-top" alt="Innovation">
+          <div class="card-body">
+            <h5 class="fw-bold">Innovation</h5>
+            <p>We embrace creativity to deliver groundbreaking solutions.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card shadow h-100 border-0">
+          <img src="https://images.unsplash.com/photo-1503602642458-232111445657?w=500" class="card-img-top" alt="Integrity">
+          <div class="card-body">
+            <h5 class="fw-bold">Integrity</h5>
+            <p>We stay honest and transparent in everything we do.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card shadow h-100 border-0">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=500" class="card-img-top" alt="Collaboration">
+          <div class="card-body">
+            <h5 class="fw-bold">Collaboration</h5>
+            <p>We work as a team to achieve shared success.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Call to Action -->
+  <div class="text-center my-5">
+    <h3 class="fw-bold mb-3">Want to Work With Us?</h3>
+    <p class="text-muted">Let’s build the future together 🚀</p>
+    <a href="#" class="btn btn-primary btn-lg shadow">Join Our Journey</a>
+  </div>
+
+</div>
+
+<!-- Extra CSS -->
+<style>
+  /* Service Card Hover */
+  .service-card {
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+  }
+
+  /* Team Card Hover */
+  .team-card img {
+    transition: transform 0.3s;
+  }
+  .team-card:hover img {
+    transform: scale(1.05);
+  }
+</style>
+
+{% endblock %}
